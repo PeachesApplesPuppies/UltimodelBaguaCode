@@ -1,0 +1,398 @@
+{
+  "corpus": {
+    "files": [
+      "Data compression - Wikipedia.html",
+      "Decompression equipment - Wikipedia.html",
+      "Information - Wikipedia.html",
+      "Information theory - Wikipedia.html",
+      "Lossless compression - Wikipedia.html",
+      "Lossy compression - Wikipedia.html",
+      "Redundancy (information theory) - Wikipedia.html",
+      "Source code - Wikipedia.html"
+    ],
+    "file_bytes": [
+      932066,
+      957536,
+      721927,
+      1271972,
+      499389,
+      456317,
+      427251,
+      556453
+    ],
+    "total_bytes": 5822911,
+    "sha256": [
+      "d7e8f3d4a84b992f3ec21b243e20ea6227dc85a833e74c52f2a10e567c8485e6",
+      "b63170213581b9dfdf618621362a3cd6621d3fd4e88528ab9ea8eab95e297f50",
+      "d0e1eb4b86b07b9daf98722f9eb54e35363f9ee3c6989d048ce96c7b5fcf9ba8",
+      "55e21a025f3f05477166ff582e38fa291d8cf8a6d4c79f563055e51cb7e9efb7",
+      "2ced755f162733e8eb0345c20ff1a2b7629d1e8cde1d0c8d4f036e0b4d3a4495",
+      "d6d6a04237778c92e62222abb4a8c44779ee4c91af460703e7c89177ebf16095",
+      "ef01a082e1803251800367ae812e58bad1a9a8a4e667da5bcfd694469bcd163c",
+      "8f2fcc6f9a198f90b47b742b3107a8e86a3a570e1f1a9b3cfbbeb08a404148da"
+    ]
+  },
+  "baseline": {
+    "framed_uncompressed_bytes": 5823286,
+    "lzma_preset3_archive_bytes": 442000,
+    "zlib9_archive_bytes": 840503,
+    "bzip2_9_archive_bytes": 656016,
+    "lzma_exact_reconstruction": true
+  },
+  "category5A_vocabulary_dictionary": {
+    "unique_word_types": 16687,
+    "candidate_vocab_entries": 11796,
+    "tests": [
+      {
+        "vocab_entries": 256,
+        "dictionary_bytes": 2794,
+        "transformed_bytes": 5104174,
+        "framed_payload_bytes": 5104549,
+        "total_lzma_archive_bytes": 436244,
+        "delta_vs_baseline_bytes": -5756,
+        "exact": true
+      },
+      {
+        "vocab_entries": 1024,
+        "dictionary_bytes": 11776,
+        "transformed_bytes": 4936837,
+        "framed_payload_bytes": 4937212,
+        "total_lzma_archive_bytes": 436096,
+        "delta_vs_baseline_bytes": -5904,
+        "exact": true
+      },
+      {
+        "vocab_entries": 3461,
+        "dictionary_bytes": 40286,
+        "transformed_bytes": 4815938,
+        "framed_payload_bytes": 4816313,
+        "total_lzma_archive_bytes": 440644,
+        "delta_vs_baseline_bytes": -1356,
+        "exact": true
+      },
+      {
+        "vocab_entries": 8192,
+        "dictionary_bytes": 86416,
+        "transformed_bytes": 4753736,
+        "framed_payload_bytes": 4754111,
+        "total_lzma_archive_bytes": 450632,
+        "delta_vs_baseline_bytes": 8632,
+        "exact": true
+      }
+    ]
+  },
+  "category5B_ngram_prediction_entropy": {
+    "note": "Cross-entropy diagnostic only; no arithmetic/range-coded archive was built, so these are not compressed-size results. To bound runtime, each training document contributes its first 50,000 ASCII word tokens and each held-out document is scored on its first 10,000 tokens.",
+    "models": [
+      {
+        "n": 1,
+        "aggregate_bits_per_token": 8.289642506268542,
+        "tokens": 80000,
+        "oov_tokens": 51,
+        "oov_rate": 0.0006375,
+        "per_document": [
+          {
+            "held_out": "Data compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.257034154015178,
+            "oov_tokens": 4,
+            "oov_rate": 0.0004
+          },
+          {
+            "held_out": "Decompression equipment - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.299149894877782,
+            "oov_tokens": 17,
+            "oov_rate": 0.0017
+          },
+          {
+            "held_out": "Information - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.30761800017354,
+            "oov_tokens": 14,
+            "oov_rate": 0.0014
+          },
+          {
+            "held_out": "Information theory - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.347259635810719,
+            "oov_tokens": 6,
+            "oov_rate": 0.0006
+          },
+          {
+            "held_out": "Lossless compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.311284634912854,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Lossy compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.23543081374016,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          },
+          {
+            "held_out": "Redundancy (information theory) - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.298653665374891,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Source code - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 8.26070925124322,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "aggregate_bits_per_token": 5.160986768871882,
+        "tokens": 80000,
+        "oov_tokens": 51,
+        "oov_rate": 0.0006375,
+        "per_document": [
+          {
+            "held_out": "Data compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.124726110605598,
+            "oov_tokens": 4,
+            "oov_rate": 0.0004
+          },
+          {
+            "held_out": "Decompression equipment - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.12293936235312,
+            "oov_tokens": 17,
+            "oov_rate": 0.0017
+          },
+          {
+            "held_out": "Information - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.165257549910096,
+            "oov_tokens": 14,
+            "oov_rate": 0.0014
+          },
+          {
+            "held_out": "Information theory - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.265192582666048,
+            "oov_tokens": 6,
+            "oov_rate": 0.0006
+          },
+          {
+            "held_out": "Lossless compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.174044170772544,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Lossy compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.107944515931448,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          },
+          {
+            "held_out": "Redundancy (information theory) - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.190819540475775,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Source code - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.136970318260425,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "aggregate_bits_per_token": 5.899456831926395,
+        "tokens": 80000,
+        "oov_tokens": 51,
+        "oov_rate": 0.0006375,
+        "per_document": [
+          {
+            "held_out": "Data compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.861906045809673,
+            "oov_tokens": 4,
+            "oov_rate": 0.0004
+          },
+          {
+            "held_out": "Decompression equipment - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.850537075451679,
+            "oov_tokens": 17,
+            "oov_rate": 0.0017
+          },
+          {
+            "held_out": "Information - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.902366798004886,
+            "oov_tokens": 14,
+            "oov_rate": 0.0014
+          },
+          {
+            "held_out": "Information theory - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.00946566513106,
+            "oov_tokens": 6,
+            "oov_rate": 0.0006
+          },
+          {
+            "held_out": "Lossless compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.915548918055344,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Lossy compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.847713571225984,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          },
+          {
+            "held_out": "Redundancy (information theory) - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.936611673721526,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Source code - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 5.871504908011018,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "aggregate_bits_per_token": 6.37809383194792,
+        "tokens": 80000,
+        "oov_tokens": 51,
+        "oov_rate": 0.0006375,
+        "per_document": [
+          {
+            "held_out": "Data compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.340766789732344,
+            "oov_tokens": 4,
+            "oov_rate": 0.0004
+          },
+          {
+            "held_out": "Decompression equipment - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.326448252522442,
+            "oov_tokens": 17,
+            "oov_rate": 0.0017
+          },
+          {
+            "held_out": "Information - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.372432455114136,
+            "oov_tokens": 14,
+            "oov_rate": 0.0014
+          },
+          {
+            "held_out": "Information theory - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.492520792224573,
+            "oov_tokens": 6,
+            "oov_rate": 0.0006
+          },
+          {
+            "held_out": "Lossless compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.395127885500035,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Lossy compression - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.331333458270215,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          },
+          {
+            "held_out": "Redundancy (information theory) - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.418592208366257,
+            "oov_tokens": 5,
+            "oov_rate": 0.0005
+          },
+          {
+            "held_out": "Source code - Wikipedia.html",
+            "tokens": 10000,
+            "bits_per_token": 6.347528813853357,
+            "oov_tokens": 0,
+            "oov_rate": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "category5C_morphology": {
+    "suffix_inventory": [
+      "ousness",
+      "iveness",
+      "fulness",
+      "ational",
+      "tional",
+      "ingly",
+      "ation",
+      "ously",
+      "ments",
+      "ition",
+      "ness",
+      "ible",
+      "less",
+      "able",
+      "ment",
+      "ally",
+      "edly",
+      "ize",
+      "ity",
+      "ing",
+      "ise",
+      "ive",
+      "ers",
+      "ies",
+      "ed",
+      "er",
+      "es",
+      "s"
+    ],
+    "transformed_word_occurrences": 120623,
+    "transformed_payload_bytes": 5936129,
+    "suffix_table_bytes": 153,
+    "framed_transformed_bytes": 5936504,
+    "total_lzma_archive_bytes": 452888,
+    "delta_vs_baseline_bytes": 10888,
+    "exact_reconstruction": true,
+    "sha256": [
+      "d7e8f3d4a84b992f3ec21b243e20ea6227dc85a833e74c52f2a10e567c8485e6",
+      "b63170213581b9dfdf618621362a3cd6621d3fd4e88528ab9ea8eab95e297f50",
+      "d0e1eb4b86b07b9daf98722f9eb54e35363f9ee3c6989d048ce96c7b5fcf9ba8",
+      "55e21a025f3f05477166ff582e38fa291d8cf8a6d4c79f563055e51cb7e9efb7",
+      "2ced755f162733e8eb0345c20ff1a2b7629d1e8cde1d0c8d4f036e0b4d3a4495",
+      "d6d6a04237778c92e62222abb4a8c44779ee4c91af460703e7c89177ebf16095",
+      "ef01a082e1803251800367ae812e58bad1a9a8a4e667da5bcfd694469bcd163c",
+      "8f2fcc6f9a198f90b47b742b3107a8e86a3a570e1f1a9b3cfbbeb08a404148da"
+    ]
+  }
+}

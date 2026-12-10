@@ -1,0 +1,102 @@
+{
+  "batch": "6I \u2014 preformation / shared-key lossless integration",
+  "key": "the quick brown fox jumps over the lazy dog",
+  "corpus_bytes": 5822911,
+  "files": {
+    "Data compression - Wikipedia.html": {
+      "bytes": 932066,
+      "sha256": "d7e8f3d4a84b992f3ec21b243e20ea6227dc85a833e74c52f2a10e567c8485e6"
+    },
+    "Information theory - Wikipedia.html": {
+      "bytes": 1271972,
+      "sha256": "55e21a025f3f05477166ff582e38fa291d8cf8a6d4c79f563055e51cb7e9efb7"
+    },
+    "Source code - Wikipedia.html": {
+      "bytes": 556453,
+      "sha256": "8f2fcc6f9a198f90b47b742b3107a8e86a3a570e1f1a9b3cfbbeb08a404148da"
+    },
+    "Redundancy (information theory) - Wikipedia.html": {
+      "bytes": 427251,
+      "sha256": "ef01a082e1803251800367ae812e58bad1a9a8a4e667da5bcfd694469bcd163c"
+    },
+    "Decompression equipment - Wikipedia.html": {
+      "bytes": 957536,
+      "sha256": "b63170213581b9dfdf618621362a3cd6621d3fd4e88528ab9ea8eab95e297f50"
+    },
+    "Information - Wikipedia.html": {
+      "bytes": 721927,
+      "sha256": "d0e1eb4b86b07b9daf98722f9eb54e35363f9ee3c6989d048ce96c7b5fcf9ba8"
+    },
+    "Lossless compression - Wikipedia.html": {
+      "bytes": 499389,
+      "sha256": "2ced755f162733e8eb0345c20ff1a2b7629d1e8cde1d0c8d4f036e0b4d3a4495"
+    },
+    "Lossy compression - Wikipedia.html": {
+      "bytes": 456317,
+      "sha256": "d6d6a04237778c92e62222abb4a8c44779ee4c91af460703e7c89177ebf16095"
+    }
+  },
+  "framing": "B6I1 + 4-byte big-endian JSON header length + JSON file table (names, sizes, SHA-256) + concatenated file bytes; compressed as specified.",
+  "historical_reference_baseline_bytes": 537912,
+  "matched_local_xz_baseline_bytes": 538032,
+  "results": [
+    {
+      "test": "ordinary_xz_preset1",
+      "archive_bytes": 538032,
+      "delta_vs_xz_baseline": 0,
+      "exact_all_8_sha256": true,
+      "details": "JSON file table + concatenated bytes, then XZ preset 1."
+    },
+    {
+      "test": "key_stored_as_shared_decoder_context",
+      "archive_bytes": 538088,
+      "delta_vs_xz_baseline": 56,
+      "exact_all_8_sha256": true,
+      "details": "Key is explicitly stored in compressed frame; no transform, tests whether key metadata helps."
+    },
+    {
+      "test": "key_prefixed_as_lzma_history_then_stripped",
+      "archive_bytes": 538056,
+      "delta_vs_xz_baseline": 24,
+      "exact_all_8_sha256": true,
+      "details": "Key is the initial LZMA history bytes; decoder strips the known key before parsing the frame. Key overhead is included in compressed stream."
+    },
+    {
+      "test": "periodic_key_xor_then_xz",
+      "archive_bytes": 1903824,
+      "delta_vs_xz_baseline": 1365792,
+      "exact_all_8_sha256": true,
+      "details": "XOR each byte with repeating key; inverse XOR reconstructs source."
+    },
+    {
+      "test": "key_seeded_xor_delta_then_xz",
+      "archive_bytes": 634984,
+      "delta_vs_xz_baseline": 96952,
+      "exact_all_8_sha256": true,
+      "details": "Residual[i] = original[i] XOR previous original byte; initial previous byte is final key byte."
+    },
+    {
+      "test": "key_derived_byte_permutation_then_xz",
+      "archive_bytes": 549512,
+      "delta_vs_xz_baseline": 11480,
+      "exact_all_8_sha256": true,
+      "details": "Bijective 256-symbol substitution derived deterministically from key."
+    },
+    {
+      "test": "ordinary_deflate_level9_no_dictionary",
+      "archive_bytes": 840975,
+      "delta_vs_xz_baseline": 302943,
+      "exact_all_8_sha256": true,
+      "details": "Matched DEFLATE comparison baseline; archive includes 3-byte method marker."
+    },
+    {
+      "test": "deflate_with_quick_brown_fox_preset_dictionary",
+      "archive_bytes": 841051,
+      "delta_vs_xz_baseline": 303019,
+      "exact_all_8_sha256": true,
+      "details": "Raw DEFLATE level 9 with key as preset dictionary; dictionary bytes are included in archive."
+    }
+  ],
+  "all_tests_exact": true,
+  "caveat": "Historical 537,912-byte baseline used an earlier framing implementation. This run uses a newly specified explicit frame for a reproducible within-run comparison; do not treat its XZ size as a byte-for-byte reproduction of the historical number."
+}

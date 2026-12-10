@@ -1,0 +1,166 @@
+{
+  "corpus": {
+    "bytes": 5822911,
+    "files": [
+      "Data compression - Wikipedia.html",
+      "Information theory - Wikipedia.html",
+      "Source code - Wikipedia.html",
+      "Redundancy (information theory) - Wikipedia.html",
+      "Decompression equipment - Wikipedia.html",
+      "Information - Wikipedia.html",
+      "Lossless compression - Wikipedia.html",
+      "Lossy compression - Wikipedia.html"
+    ],
+    "sha256": {
+      "Data compression - Wikipedia.html": "d7e8f3d4a84b992f3ec21b243e20ea6227dc85a833e74c52f2a10e567c8485e6",
+      "Information theory - Wikipedia.html": "55e21a025f3f05477166ff582e38fa291d8cf8a6d4c79f563055e51cb7e9efb7",
+      "Source code - Wikipedia.html": "8f2fcc6f9a198f90b47b742b3107a8e86a3a570e1f1a9b3cfbbeb08a404148da",
+      "Redundancy (information theory) - Wikipedia.html": "ef01a082e1803251800367ae812e58bad1a9a8a4e667da5bcfd694469bcd163c",
+      "Decompression equipment - Wikipedia.html": "b63170213581b9dfdf618621362a3cd6621d3fd4e88528ab9ea8eab95e297f50",
+      "Information - Wikipedia.html": "d0e1eb4b86b07b9daf98722f9eb54e35363f9ee3c6989d048ce96c7b5fcf9ba8",
+      "Lossless compression - Wikipedia.html": "2ced755f162733e8eb0345c20ff1a2b7629d1e8cde1d0c8d4f036e0b4d3a4495",
+      "Lossy compression - Wikipedia.html": "d6d6a04237778c92e62222abb4a8c44779ee4c91af460703e7c89177ebf16095"
+    }
+  },
+  "baseline": {
+    "archive_bytes": 537912,
+    "codec": "LZMA XZ preset 1",
+    "framing_included": true
+  },
+  "classifier": {
+    "categories": [
+      "text",
+      "tag_syntax_and_names",
+      "attribute_names",
+      "attribute_values",
+      "whitespace",
+      "comments",
+      "script_style_body",
+      "entities"
+    ],
+    "description": "Corrected byte-accurate lexical classifier; all bytes assigned to one category."
+  },
+  "category_distribution": {
+    "text": {
+      "bytes": 338836,
+      "share": 0.05819
+    },
+    "tag_syntax_and_names": {
+      "bytes": 611351,
+      "share": 0.104991
+    },
+    "attribute_names": {
+      "bytes": 390981,
+      "share": 0.067145
+    },
+    "attribute_values": {
+      "bytes": 2651568,
+      "share": 0.455368
+    },
+    "whitespace": {
+      "bytes": 158031,
+      "share": 0.02714
+    },
+    "comments": {
+      "bytes": 15501,
+      "share": 0.002662
+    },
+    "script_style_body": {
+      "bytes": 1653193,
+      "share": 0.283912
+    },
+    "entities": {
+      "bytes": 3450,
+      "share": 0.000592
+    }
+  },
+  "tests": [
+    {
+      "test": "8cat_byte_mask",
+      "archive_bytes": 723400,
+      "delta_vs_baseline": 185488
+    },
+    {
+      "test": "8cat_3bit_mask",
+      "archive_bytes": 679075,
+      "delta_vs_baseline": 141163
+    },
+    {
+      "test": "8cat_RLE_mask",
+      "archive_bytes": 600326,
+      "delta_vs_baseline": 62414
+    },
+    {
+      "test": "5cat_byte_mask",
+      "archive_bytes": 698540,
+      "delta_vs_baseline": 160628
+    },
+    {
+      "test": "5cat_RLE_mask",
+      "archive_bytes": 594538,
+      "delta_vs_baseline": 56626
+    }
+  ],
+  "category_ngram_dictionary_tests": [
+    {
+      "n": 4,
+      "top": 64,
+      "entries": 64,
+      "archive_bytes": 693982,
+      "delta_vs_baseline": 156070
+    },
+    {
+      "n": 4,
+      "top": 256,
+      "entries": 131,
+      "archive_bytes": 698071,
+      "delta_vs_baseline": 160159
+    },
+    {
+      "n": 8,
+      "top": 64,
+      "entries": 64,
+      "archive_bytes": 645730,
+      "delta_vs_baseline": 107818
+    },
+    {
+      "n": 8,
+      "top": 256,
+      "entries": 256,
+      "archive_bytes": 654196,
+      "delta_vs_baseline": 116284
+    },
+    {
+      "n": 16,
+      "top": 64,
+      "entries": 64,
+      "archive_bytes": 638740,
+      "delta_vs_baseline": 100828
+    },
+    {
+      "n": 16,
+      "top": 256,
+      "entries": 256,
+      "archive_bytes": 632665,
+      "delta_vs_baseline": 94753
+    }
+  ],
+  "verification": {
+    "all_streams_reconstruct": true,
+    "per_file_sha256_match": {
+      "Data compression - Wikipedia.html": true,
+      "Information theory - Wikipedia.html": true,
+      "Source code - Wikipedia.html": true,
+      "Redundancy (information theory) - Wikipedia.html": true,
+      "Decompression equipment - Wikipedia.html": true,
+      "Information - Wikipedia.html": true,
+      "Lossless compression - Wikipedia.html": true,
+      "Lossy compression - Wikipedia.html": true
+    },
+    "all_8_match": true
+  },
+  "notes": [
+    "All original bytes retained in category streams; category map is additional positional information.",
+    "Dictionary overhead included. LZMA follows reversible transforms; no bespoke entropy coder."
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "benchmark": {
+    "bytes": 5822911,
+    "files": [
+      "Data compression - Wikipedia.html",
+      "Information theory - Wikipedia.html",
+      "Source code - Wikipedia.html",
+      "Redundancy (information theory) - Wikipedia.html",
+      "Decompression equipment - Wikipedia.html",
+      "Information - Wikipedia.html",
+      "Lossless compression - Wikipedia.html",
+      "Lossy compression - Wikipedia.html"
+    ],
+    "sha256": {
+      "Data compression - Wikipedia.html": "d7e8f3d4a84b992f3ec21b243e20ea6227dc85a833e74c52f2a10e567c8485e6",
+      "Information theory - Wikipedia.html": "55e21a025f3f05477166ff582e38fa291d8cf8a6d4c79f563055e51cb7e9efb7",
+      "Source code - Wikipedia.html": "8f2fcc6f9a198f90b47b742b3107a8e86a3a570e1f1a9b3cfbbeb08a404148da",
+      "Redundancy (information theory) - Wikipedia.html": "ef01a082e1803251800367ae812e58bad1a9a8a4e667da5bcfd694469bcd163c",
+      "Decompression equipment - Wikipedia.html": "b63170213581b9dfdf618621362a3cd6621d3fd4e88528ab9ea8eab95e297f50",
+      "Information - Wikipedia.html": "d0e1eb4b86b07b9daf98722f9eb54e35363f9ee3c6989d048ce96c7b5fcf9ba8",
+      "Lossless compression - Wikipedia.html": "2ced755f162733e8eb0345c20ff1a2b7629d1e8cde1d0c8d4f036e0b4d3a4495",
+      "Lossy compression - Wikipedia.html": "d6d6a04237778c92e62222abb4a8c44779ee4c91af460703e7c89177ebf16095"
+    }
+  },
+  "baseline": {
+    "archive_bytes": 537911,
+    "codec": "LZMA XZ preset 1"
+  },
+  "6A": [
+    {
+      "mapping": "gray",
+      "form": "interleaved",
+      "archive_bytes": 537968,
+      "delta": 57,
+      "exact": true
+    },
+    {
+      "mapping": "gray",
+      "form": "separate",
+      "archive_bytes": 537965,
+      "delta": 54,
+      "exact": true
+    },
+    {
+      "mapping": "RGB",
+      "form": "interleaved",
+      "archive_bytes": 537971,
+      "delta": 60,
+      "exact": true
+    },
+    {
+      "mapping": "RGB",
+      "form": "separate",
+      "archive_bytes": 1068200,
+      "delta": 530289,
+      "exact": true
+    },
+    {
+      "mapping": "RGBA",
+      "form": "interleaved",
+      "archive_bytes": 537972,
+      "delta": 61,
+      "exact": true
+    },
+    {
+      "mapping": "RGBA",
+      "form": "separate",
+      "archive_bytes": 1216925,
+      "delta": 679014,
+      "exact": true
+    }
+  ],
+  "6B": {
+    "channel_entropy": [
+      {
+        "channel": 0,
+        "entropy_bits": 5.48047
+      },
+      {
+        "channel": 1,
+        "entropy_bits": 5.48145
+      },
+      {
+        "channel": 2,
+        "entropy_bits": 5.48134
+      }
+    ],
+    "channel_correlations": [
+      {
+        "channels": [
+          0,
+          1
+        ],
+        "pearson": 0.26104
+      },
+      {
+        "channels": [
+          0,
+          2
+        ],
+        "pearson": 0.034144
+      },
+      {
+        "channels": [
+          1,
+          2
+        ],
+        "pearson": 0.261499
+      }
+    ]
+  },
+  "6C_2D_predictors": [
+    {
+      "width": 256,
+      "predictor": "left",
+      "archive_bytes": 713336,
+      "delta": 175425
+    },
+    {
+      "width": 256,
+      "predictor": "up",
+      "archive_bytes": 2718186,
+      "delta": 2180275
+    },
+    {
+      "width": 256,
+      "predictor": "paeth",
+      "archive_bytes": 2473261,
+      "delta": 1935350
+    },
+    {
+      "width": 1024,
+      "predictor": "left",
+      "archive_bytes": 663145,
+      "delta": 125234
+    },
+    {
+      "width": 1024,
+      "predictor": "up",
+      "archive_bytes": 3273771,
+      "delta": 2735860
+    },
+    {
+      "width": 1024,
+      "predictor": "paeth",
+      "archive_bytes": 2950714,
+      "delta": 2412803
+    }
+  ],
+  "6D_tiled": [
+    {
+      "tile": 8,
+      "archive_bytes": 1959335,
+      "delta": 1421424
+    },
+    {
+      "tile": 16,
+      "archive_bytes": 1570760,
+      "delta": 1032849
+    },
+    {
+      "tile": 32,
+      "archive_bytes": 1207588,
+      "delta": 669677
+    },
+    {
+      "tile": 64,
+      "archive_bytes": 935824,
+      "delta": 397913
+    }
+  ],
+  "6E_waveform": {
+    "first_difference_archive": 641010,
+    "delta": 103099,
+    "pair_lifting_archive": 752410,
+    "delta_lifting": 214499
+  },
+  "6F_channel_predictors": {
+    "independent_channel_diff_archive": 1285424,
+    "delta": 747513,
+    "exact": true,
+    "cross_channel_residual_archive": 966941,
+    "delta_cross": 429030,
+    "exact_cross": true
+  },
+  "limitations": [
+    "Byte-to-pixel mappings are exact channel encodings, not rendered screenshots.",
+    "All spatial transforms and waveform transforms are followed by LZMA; no dedicated image/audio entropy coder was built.",
+    "The first-difference and pair-lifting transforms are reversible modular integer transforms, not physical waveforms or FFTs."
+  ]
+}
